@@ -1,0 +1,4 @@
+interface:
+  display_name: "Central Asset Library"
+  short_description: "Index approved assets and check reuse rights"
+  default_prompt: "Use $central-asset-library for this project within the requested scope."

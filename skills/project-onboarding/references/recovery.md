@@ -1,0 +1,3 @@
+# Resume an abandoned project
+
+Compare available notes, revisions, saved exports, dirty work and checkpoints without overwriting anything. Rank candidate versions by demonstrated successful outcome, provenance and fit for the current goal. Dates alone cannot select a winner. Separately identify newest work and last verified working version. If roots conflict, present the evidence before writes. Test a safe copy, preserve intervening work, and list salvageable changes. Give a restart point, gaps and one next action. Restore only with authorization following project-recovery. Update memory only for a confirmed project and a requested intake or substantive milestone.

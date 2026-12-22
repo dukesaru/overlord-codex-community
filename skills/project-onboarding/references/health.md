@@ -1,0 +1,3 @@
+# What is working and what needs attention?
+
+Identify the primary user journey. Check the current artifact or evidence from the matching version. Choose only relevant dimensions such as completeness, usability, reliability, performance, rights, documentation and recovery. Mark each checked area working, at risk, blocked or unknown, with one observation. No invented scores. Distinguish a missing test from a failed test. Name the highest-impact issue and cheapest test. For a game try one playable loop, for a site one conversion path, for research one source chain. Give a readiness judgment for the stated goal only.

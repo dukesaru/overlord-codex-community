@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project continuity"
+  short_description: "Save, switch devices and resume a verified project"
+  default_prompt: "Use $project-continuity to check project handoff status."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Onboarding and Migration"
+  short_description: "Assess project health and device readiness before changes"
+  default_prompt: "Use $project-onboarding to onboard this project read-only and report cross-device readiness."

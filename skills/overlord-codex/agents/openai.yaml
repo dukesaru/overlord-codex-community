@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overlord Codex"
+  short_description: "Coordinate projects and shared Codex workflows"
+  default_prompt: "Use $overlord-codex to review my projects and recommend shared improvements."

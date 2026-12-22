@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Prompt Architect"
+  short_description: "Turn everyday requests into focused department briefs"
+  default_prompt: "Use $universal-prompt-architect to interpret my goal and choose the smallest useful next step."

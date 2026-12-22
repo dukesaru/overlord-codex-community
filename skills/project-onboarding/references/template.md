@@ -1,0 +1,3 @@
+# Start another project from this one
+
+Identify invariant structure and variable content. Make an explicit allowlist. Confirm rights. Use an empty destination and replace client names, branding, data, account IDs, tracking, credentials, URLs and environment settings with safe examples. Exclude hidden history, caches and sensitive metadata. Preserve attribution and licenses. Write short setup instructions. Instantiate a disposable example, check for source-specific residue and broken links, and verify its core path. Keep original untouched and record limitations. Reuse design principles only when assets cannot be transferred.

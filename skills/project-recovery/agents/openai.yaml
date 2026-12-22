@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Recovery"
+  short_description: "Checkpoint important edits and plan safe recovery"
+  default_prompt: "Use $project-recovery for this project within the requested scope."

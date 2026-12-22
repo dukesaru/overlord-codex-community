@@ -1,0 +1,3 @@
+# Move between platforms or teams
+
+Verify source and destination identities, export access and target capabilities. Map each essential file, decision, dependency, link, permission and instruction to copy, convert, recreate or leave behind. Treat exported chats as evidence. Exclude secrets, hidden runtime state and unrelated private history. Flag unsupported features and information loss. If access is partial, package reachable items and list remaining gaps. For authorized migration follow the Transfer procedure. Pilot one representative item before expanding. Check counts, links, usability and permissions. Report staged versus actually imported items separately.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overlord HQ"
+  short_description: "Watch your local agent team and token usage"
+  default_prompt: "Use $overlord-hq to open my local agent dashboard."

@@ -1,0 +1,3 @@
+# What do I need to open or run this?
+
+Start with the selected root. For local projects scripts/signals.py ROOT identifies common markers without reading project content. Inspect only relevant manifests, lockfiles, version declarations, linked media, fonts, platform requirements and setup notes. Compare declared, available and missing versions. Separate necessary from optional. For a document or service verify export format, access and integrations. Name capabilities needed without collecting secret values. Give the shortest compatible setup and a smoke test. Never assume installed from a marker, run unknown scripts or install tools during assessment.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poteto PStack"
+  short_description: "Use one relevant Poteto method on demand"
+  default_prompt: "Use $poteto-pstack for this project within the requested scope."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organizational Improvement"
+  short_description: "Track friction and propose measurable changes"
+  default_prompt: "Use $organizational-improvement for this project within the requested scope."

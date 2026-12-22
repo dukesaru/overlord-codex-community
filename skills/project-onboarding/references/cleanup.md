@@ -1,0 +1,3 @@
+# What could be simplified?
+
+Group candidates by redundant, obsolete, generated, conflicting or unknown. For selected regular files compare hashes with scripts/scope.py snapshots or a local hash tool. Same bytes do not establish interchangeability. Inspect references, dynamic loading, build inputs, licenses and retention requirements. Show candidate, reason, dependencies, proposed canonical path, recoverability and risk. Default to a report. For approved consolidation checkpoint affected paths, stage redirects and verify consumers. Delete only explicitly authorized items. Preserve uncertain originals.

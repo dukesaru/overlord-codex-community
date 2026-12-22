@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token and Resource Management"
+  short_description: "Match effort to complexity and avoid duplicate work"
+  default_prompt: "Use $token-resource-management for this project within the requested scope."

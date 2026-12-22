@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.db
+*.sqlite*
+.env*
+*.key
+*.pem
+*.log
+.DS_Store
+.overlord/
+.overlord-community/

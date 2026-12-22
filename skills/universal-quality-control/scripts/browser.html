@@ -1,0 +1,71 @@
+<!doctype html><meta charset=utf-8><title>Overlord · Local test runner</title>
+<style>body{font:16px system-ui;margin:24px;background:#f6f7fa;color:#14243c}button{padding:10px 18px;border:none;background:#164e64;color:white;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch}iframe{background:white;border:1px solid #abc}</style>
+<h1>Local workflow test</h1><p>Review test.json and the isolated app before running. Use synthetic data only.</p>
+<button id="start">Run test</button> <button id="save" disabled>Save report</button>
+<pre id="out" role="status"></pre><div id="stage"></div>
+<script>
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function check(ok,msg){if(!ok)throw Error(msg)}
+let report;
+async function run(c){
+ check(['web','game'].includes(c.kind)&&c.widths.length&&c.steps.length,'Missing scenario');
+ check(['path','visible','invalid','text','attr','pixel'].includes(c.steps[c.steps.length-1][0]),'Missing final postcondition');
+ const url=new URL(c.url,location.href);check(url.origin===location.origin&&url.pathname!==location.pathname,'Use same-origin local app');
+ for(const width of c.widths){
+  check(Number.isInteger(width)&&width>0&&width<8000,'Invalid viewport');
+  const f=document.createElement('iframe');f.width=width;f.height=c.height||720;
+  const r={width,steps:0,assertions:0,errors:0};report.runs.push(r);
+  const loaded=new Promise((ok,no)=>{f.onload=ok;setTimeout(()=>no(Error('Load timeout')),12000)});
+  f.src=url.href;stage.replaceChildren(f);await loaded;
+  const w=f.contentWindow;w.addEventListener('error',()=>r.errors++);w.addEventListener('unhandledrejection',()=>r.errors++);
+  check(w.innerWidth===width,'Viewport mismatch');
+  const doc=()=>w.document;
+  const find=s=>doc().querySelector(s);
+  let input=false;
+  for(const [op,s,v,k] of c.steps){
+   if(op==='key'){
+    const el=doc().activeElement||doc().body;
+    for(const type of ['keydown','keyup'])el.dispatchEvent(new w.KeyboardEvent(type,{key:s,code:v||s,bubbles:true,cancelable:true}));
+    input=true;
+   }else if(op==='click'){find(s).click();input=true}
+   else if(op==='fill'){
+    const e=find(s);e.focus();e.value=v;
+    for(const t of ['input','change'])e.dispatchEvent(new w.Event(t,{bubbles:true}));
+   }else{
+    function matches(){
+     if(op==='path')return w.location.pathname+w.location.search+w.location.hash===s;
+     const e=find(s);if(!e)return false;
+     const box=e.getBoundingClientRect();
+     if(op==='attr')return e.getAttribute(v)===String(k);
+     if(op==='invalid')return !e.validity.valid;
+     if(!box.width||!box.height||w.getComputedStyle(e).visibility==='hidden')return false;
+     if(op==='visible')return box.left>=0&&box.right<=width+1;
+     if(op==='text')return e.innerText.trim()===v;
+     if(op==='pixel')return e.getContext('2d').getImageData(...v,1,1).data.join(',')===k;
+     throw Error('Unknown step '+op)
+    }
+    let n=0;while(!matches()&&n++<50)await pause(50);
+    check(matches(),'Failed '+op+' at step '+(r.steps+1));r.assertions++;
+   }
+   await pause(35);
+   check(!r.errors,'Uncaught page error');
+   if(c.kind==='web')check(doc().documentElement.scrollWidth<=width+1,'Horizontal overflow at '+width);
+   r.steps++;
+  }
+  check(r.assertions>0&&(c.kind!=='game'||input),'Missing assertion or gameplay input');
+ }
+ report.status='pass';
+}
+start.onclick=async()=>{
+ start.disabled=true;save.disabled=true;out.textContent='Checking…';report={status:'fail',runs:[]};
+ try{
+  check(['127.0.0.1','localhost','[::1]'].includes(location.hostname),'Local server required');
+  const key=new URL(location.href).searchParams.get('case')||'test';
+  check(/^[a-z0-9_-]+$/i.test(key),'Invalid case name');
+  const c=await (await fetch(key+'.json',{cache:'no-store'})).json();
+  report.kind=c.kind;report.case=c;await run(c);
+ }catch(e){report.error=e.message}
+ out.textContent=JSON.stringify(report);save.disabled=false;start.disabled=false;
+};
+save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report)],{type:'application/json'}));a.download='report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script>

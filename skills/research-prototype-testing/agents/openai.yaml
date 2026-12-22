@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evidence and variants"
+  short_description: "Trace claims and compare prototype metrics"
+  default_prompt: "Use $research-prototype-testing to test the changed behavior and report evidence."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Org Overlord"
+  short_description: "Run the organization inside one project only"
+  default_prompt: "$org-overlord Onboard this project."
+policy:
+  allow_implicit_invocation: true

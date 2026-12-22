@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Creative DNA"
+  short_description: "Apply confirmed preferences in the right context"
+  default_prompt: "Use $personal-creative-dna for this project within the requested scope."

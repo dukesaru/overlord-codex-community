@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Project Memory"
+  short_description: "Resume a project or save a compact milestone"
+  default_prompt: "Use $universal-project-memory for this project within the requested scope."

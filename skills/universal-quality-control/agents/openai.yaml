@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Quality Control"
+  short_description: "Check outcomes against the actual deliverable"
+  default_prompt: "Use $universal-quality-control for this project within the requested scope."
